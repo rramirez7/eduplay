@@ -2,10 +2,13 @@
 /node_modules
 /.pnp
 .pnp.js
+jspm_packages/
+web_modules/
 
 # Testing
 /coverage
 /.nyc_output
+*.lcov
 
 # Next.js
 /.next/
@@ -14,26 +17,6 @@
 
 # Production
 /dist
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Editor directories and files
-.vscode
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-*.swp
-*~
 
 # Logs
 logs
@@ -44,6 +27,33 @@ yarn-error.log*
 lerna-debug.log*
 pnpm-debug.log*
 
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Cache directories
+.cache
+.parcel-cache
+.eslintcache
+.stylelintcache
+
 # OS
 .DS_Store
 .DS_Store?
@@ -51,20 +61,61 @@ pnpm-debug.log*
 .Spotlight-V100
 .Trashes
 ehthumbs.db
+Thumbs.db
 
 # IDE
 .vscode/
 .idea/
 *.sublime-workspace
 *.sublime-project
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.vscode-test
 
 # Temporary files
 *.tmp
 *.temp
-.cache
+*.sw?
+*.swp
+*~
 
 # Playwright
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Optional cache directories
+.npm
+.node_repl_history
+.yarn-integrity
+
+# Build artifacts
+build/Release
+*.tgz
+
+# Serverless and cloud
+.serverless/
+.firebase/
+.dynamodb/
+.fusebox/
+
+# Documentation site builders
+.nuxt
+.docusaurus
+.vuepress/dist
+**/.vitepress/dist
+**/.vitepress/cache
+.svelte-kit/
+.temp
+
+# yarn v3
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

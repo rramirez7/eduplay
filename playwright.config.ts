@@ -1,0 +1,42 @@
+/**
+ * Playwright configuration for E2E tests
+ */
+
+import type { PlaywrightTestConfig } from '@playwright/test';
+
+// Define devices manually to avoid import issues
+const devices: Record<string, object> = {
+  'Desktop Chrome': {
+    headless: true,
+    viewport: { width: 1280, height: 720 },
+  },
+};
+
+const config: PlaywrightTestConfig = {
+  testDir: './tests/e2e',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: 'html',
+
+  use: {
+    baseURL: 'http://localhost:3000',
+    trace: 'on-first-retry',
+  },
+
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
+
+  webServer: {
+    command: 'pnpm dev',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
+};
+
+export default config;
